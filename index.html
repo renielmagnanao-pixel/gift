@@ -1,8 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#dceeff">
 <title>A Gift For You 💙</title>
 
 <style>
@@ -12,16 +14,69 @@
     padding: 0;
 }
 
+:root {
+    --blue: #78b9e9;
+    --dark-blue: #4d8fc9;
+    --light-blue: #eaf5ff;
+    --text: #38536f;
+    --white: #ffffff;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg, #dceeff, #f1f8ff, #cfe6ff);
     min-height: 100vh;
-    color: #38536f;
+    color: var(--text);
     overflow-x: hidden;
     padding: 20px;
+    background: linear-gradient(-45deg,
+        #d8edff, #f5faff, #cce7ff, #e9f5ff);
+    background-size: 400% 400%;
+    animation: backgroundFlow 14s ease infinite;
+}
+
+@keyframes backgroundFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* FLOATING DECORATIONS */
+
+#decorationLayer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.floating-decoration {
+    position: absolute;
+    bottom: -50px;
+    opacity: 0;
+    animation: floatUp linear infinite;
+    user-select: none;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(.7);
+        opacity: 0;
+    }
+    15% { opacity: .6; }
+    85% { opacity: .5; }
+    100% {
+        transform: translateY(-115vh) rotate(360deg) scale(1.2);
+        opacity: 0;
+    }
 }
 
 /* FLOATING PHOTO BACKGROUND */
+
 .floating-photos {
     position: fixed;
     inset: 0;
@@ -40,18 +95,18 @@ body {
     border: 5px solid white;
     border-bottom: 20px solid white;
     border-radius: 8px;
-    box-shadow: 0 5px 20px rgba(70, 120, 170, 0.2);
-    animation: floatPhoto 7s ease-in-out infinite;
+    box-shadow: 0 8px 25px rgba(70,120,170,.22);
+    animation: photoFloat 7s ease-in-out infinite;
 }
 
 .photo-one {
-    top: 11%;
+    top: 10%;
     left: 4%;
-    transform: rotate(-8deg);
+    rotate: -8deg;
 }
 
 .photo-two {
-    top: 60%;
+    top: 55%;
     right: 5%;
     animation-delay: 1.5s;
 }
@@ -68,29 +123,59 @@ body {
     animation-delay: 4.5s;
 }
 
-@keyframes floatPhoto {
+@keyframes photoFloat {
     0%, 100% {
         translate: 0 0;
         rotate: -7deg;
     }
     50% {
-        translate: 0 -25px;
+        translate: 0 -22px;
         rotate: 7deg;
     }
 }
 
+/* MUSIC BUTTON */
+
+.music-button {
+    position: fixed;
+    z-index: 30;
+    top: 15px;
+    right: 15px;
+    border-radius: 30px;
+    padding: 11px 17px;
+    font-size: 13px;
+}
+
 /* MAIN CONTENT */
+
 .container {
     position: relative;
-    z-index: 1;
-    background: rgba(255,255,255,0.94);
+    z-index: 2;
+    background: rgba(255,255,255,.88);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,.95);
     max-width: 650px;
     width: 100%;
     margin: 30px auto;
     padding: 35px 25px;
-    border-radius: 25px;
+    border-radius: 28px;
     text-align: center;
-    box-shadow: 0 10px 35px rgba(70, 120, 170, 0.15);
+    box-shadow:
+        0 15px 45px rgba(70,120,170,.14),
+        0 0 25px rgba(255,255,255,.5);
+    animation: pageEnter .65s ease both;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 .hidden {
@@ -98,62 +183,70 @@ body {
 }
 
 h1 {
-    color: #4d8fc9;
+    color: var(--dark-blue);
     margin-bottom: 18px;
     font-size: 30px;
+    animation: titleFloat 3s ease-in-out infinite;
+}
+
+@keyframes titleFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
 }
 
 h2 {
-    color: #4d8fc9;
+    color: var(--dark-blue);
     margin-bottom: 15px;
 }
 
+h3 {
+    color: var(--dark-blue);
+}
+
 p {
-    line-height: 1.7;
+    line-height: 1.8;
     margin: 12px 0;
 }
 
+/* BUTTONS */
+
 button {
     border: none;
-    background: #77b7e8;
+    background: linear-gradient(135deg,#86c5f1,#5da6dc);
     color: white;
     padding: 13px 22px;
     margin: 8px;
-    border-radius: 25px;
+    border-radius: 30px;
     cursor: pointer;
     font-size: 15px;
-    transition: 0.2s;
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(77,143,201,.18);
+    transition: transform .25s, box-shadow .25s, background .25s;
 }
 
-button:hover {
-    background: #4d98d2;
-    transform: translateY(-2px);
+button:hover:not(:disabled) {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 9px 22px rgba(77,143,201,.28);
+}
+
+button:active:not(:disabled) {
+    transform: scale(.94);
 }
 
 button:disabled {
-    opacity: 0.5;
+    opacity: .5;
     cursor: not-allowed;
-    transform: none;
 }
 
 .secondary {
-    background: #91a9c4;
-}
-
-.music-button {
-    position: fixed;
-    z-index: 10;
-    top: 15px;
-    right: 15px;
-    border-radius: 30px;
-    padding: 10px 15px;
-    font-size: 13px;
+    background: linear-gradient(135deg,#a8bdd4,#879fba);
 }
 
 /* GAME 1 */
+
 .heart-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3,1fr);
     gap: 12px;
     max-width: 350px;
     margin: 25px auto;
@@ -163,27 +256,36 @@ button:disabled {
     min-height: 82px;
     background: #eaf5ff;
     color: #1685d3;
-    font-family: Arial, sans-serif;
+    font-family: Arial,sans-serif;
     font-size: 43px;
     padding: 10px;
     border: 2px solid #b9dcf7;
-    border-radius: 15px;
+    border-radius: 18px;
     cursor: pointer;
     line-height: 1;
+    box-shadow: 0 5px 12px rgba(77,143,201,.1);
+    transition: .3s;
 }
 
-.heart:hover {
+.heart:hover:not(:disabled) {
     background: #d8edff;
+    transform: scale(1.1) rotate(-8deg);
 }
 
 .heart.caught {
     background: #d8edff;
     color: #4d98d2;
-    opacity: 0.65;
+    opacity: .65;
     cursor: default;
+    animation: heartPop .4s ease;
+}
+
+@keyframes heartPop {
+    50% { transform: scale(1.2); }
 }
 
 /* GAME 2 */
+
 .puzzle-slots,
 .letter-bank {
     display: flex;
@@ -197,7 +299,7 @@ button:disabled {
 .letter {
     width: 40px;
     height: 45px;
-    border-radius: 8px;
+    border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -211,22 +313,28 @@ button:disabled {
 }
 
 .letter {
-    background: #77b7e8;
+    background: linear-gradient(135deg,#86c5f1,#5da6dc);
     color: white;
     cursor: pointer;
     border: none;
     margin: 0;
+    transition: .2s;
+}
+
+.letter:hover:not(:disabled) {
+    transform: translateY(-5px) rotate(5deg);
 }
 
 .letter.used {
-    opacity: 0.3;
+    opacity: .3;
     pointer-events: none;
 }
 
 /* GAME 3 */
+
 .memory-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(4,minmax(0,1fr));
     gap: 10px;
     max-width: 380px;
     margin: 20px auto;
@@ -237,22 +345,30 @@ button:disabled {
     background: #eaf5ff;
     color: #4d8fc9;
     border: 2px solid #b9dcf7;
-    border-radius: 14px;
+    border-radius: 16px;
     font-size: 27px;
     margin: 0;
     padding: 10px;
+    transition: .3s;
+}
+
+.memory-card:not(.matched):hover {
+    transform: scale(1.05);
+    background: #d8edff;
 }
 
 .memory-card.matched {
     background: #d8edff;
-    opacity: 0.65;
+    opacity: .7;
+    animation: heartPop .4s ease;
 }
 
 /* GALLERY */
+
 .gallery {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
     margin: 25px 0;
 }
 
@@ -260,34 +376,59 @@ button:disabled {
     width: 100%;
     height: 190px;
     object-fit: cover;
-    border-radius: 14px;
-    border: 4px solid white;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border-radius: 15px;
+    border: 5px solid white;
+    box-shadow: 0 5px 15px rgba(0,0,0,.1);
+    transition: .4s;
+}
+
+.gallery img:hover {
+    transform: scale(1.04) rotate(2deg);
+    box-shadow: 0 10px 25px rgba(77,143,201,.25);
 }
 
 /* LETTER MODAL */
+
 .modal {
     position: fixed;
-    z-index: 20;
+    z-index: 25;
     inset: 0;
-    background: rgba(40, 70, 100, 0.55);
+    background: rgba(40,70,100,.55);
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 20px;
+    animation: fadeIn .3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
 .letter-paper {
-    background: #fffaf0;
+    background: linear-gradient(145deg,#fffdf7,#fff8eb);
     width: 100%;
     max-width: 520px;
     max-height: 85vh;
     overflow-y: auto;
     padding: 35px 25px;
-    border-radius: 8px;
-    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(0,0,0,.2);
     text-align: left;
     line-height: 1.8;
+    animation: letterOpen .5s ease;
+}
+
+@keyframes letterOpen {
+    from {
+        transform: translateY(35px) scale(.95);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
 }
 
 .letter-paper h2 {
@@ -299,6 +440,7 @@ button:disabled {
 }
 
 /* NICKNAME PAGE */
+
 .nickname-form {
     display: grid;
     gap: 10px;
@@ -313,16 +455,18 @@ button:disabled {
 
 .nickname-form input {
     width: 100%;
-    padding: 13px;
+    padding: 14px;
     border: 2px solid #b9dcf7;
-    border-radius: 12px;
+    border-radius: 13px;
     font: inherit;
-    color: #38536f;
+    color: var(--text);
     outline: none;
+    transition: .3s;
 }
 
 .nickname-form input:focus {
-    border-color: #77b7e8;
+    border-color: var(--blue);
+    box-shadow: 0 0 12px rgba(119,183,232,.25);
 }
 
 .nickname-display {
@@ -335,32 +479,52 @@ button:disabled {
 }
 
 /* YES PAGE */
+
 .celebration-photo {
     display: block;
     width: 100%;
     max-height: 380px;
     object-fit: cover;
-    border-radius: 15px;
+    border-radius: 18px;
     margin: 20px auto;
     border: 5px solid white;
+    box-shadow: 0 8px 25px rgba(77,143,201,.2);
+    animation: photoReveal .8s ease;
+}
+
+@keyframes photoReveal {
+    from {
+        opacity: 0;
+        transform: scale(.85) rotate(-3deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
 }
 
 .yes-letter {
     background: #fffaf0;
     padding: 25px;
-    border-radius: 12px;
+    border-radius: 15px;
     text-align: left;
     line-height: 1.8;
     margin-top: 20px;
+    box-shadow: 0 5px 18px rgba(0,0,0,.05);
+}
+
+.yes-letter h2 {
+    text-align: center;
 }
 
 /* NO PAGE */
+
 textarea {
     width: 100%;
     min-height: 120px;
     padding: 14px;
     border: 2px solid #b9dcf7;
-    border-radius: 12px;
+    border-radius: 13px;
     resize: vertical;
     font-family: inherit;
     font-size: 15px;
@@ -369,21 +533,42 @@ textarea {
 
 textarea:focus {
     outline: none;
-    border-color: #77b7e8;
+    border-color: var(--blue);
 }
 
-@media (max-width: 600px) {
+/* MOBILE RESPONSIVE */
+
+@media(max-width:600px) {
     body {
         padding: 10px;
     }
 
     .container {
-        margin: 55px auto 20px;
+        margin: 65px auto 20px;
         padding: 28px 17px;
+        border-radius: 23px;
     }
 
     h1 {
-        font-size: 25px;
+        font-size: 24px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    p {
+        font-size: 14px;
+    }
+
+    button {
+        padding: 12px 17px;
+        font-size: 13px;
+        margin: 6px 3px;
+    }
+
+    .gallery {
+        gap: 9px;
     }
 
     .gallery img {
@@ -393,12 +578,17 @@ textarea:focus {
     .floating-photo {
         width: 65px;
         height: 80px;
-        opacity: 0.15;
+        opacity: .15;
     }
 
     .music-button {
         top: 8px;
         right: 8px;
+        padding: 10px 13px;
+    }
+
+    .memory-grid {
+        gap: 7px;
     }
 
     .memory-card {
@@ -411,11 +601,31 @@ textarea:focus {
         min-height: 70px;
         font-size: 38px;
     }
+
+    .letter-paper {
+        padding: 25px 18px;
+        max-height: 82vh;
+    }
+
+    .yes-letter {
+        padding: 18px;
+    }
+
+    .puzzle-slot,
+    .letter {
+        width: 36px;
+        height: 42px;
+    }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .floating-photo {
-        animation: none;
+/* ACCESSIBILITY */
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
     }
 }
 </style>
@@ -423,17 +633,22 @@ textarea:focus {
 
 <body>
 
-<!-- YOUR ORIGINAL FLOATING BACKGROUND PHOTOS -->
+<div id="decorationLayer"></div>
+
+<!-- ORIGINAL FLOATING BACKGROUND PHOTOS -->
+
 <div class="floating-photos">
-    <img src="https://scontent.fdvo1-1.fna.fbcdn.net/v/t39.30808-6/481229480_966240532299566_5801158731004125863_n.jpg?stp=dst-jpg_tt6&cstp=mx956x960&ctp=p526x296&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeGjrzPrCfsUEa9HypG32AxISvMBmgTtHrhK8wGaBO0euJHuk0Yi12ZcRwHNv35Uz7v6Iu2zTTzKLqFrzcHA_8sQ&_nc_ohc=wCyM9HYNu3QQ7kNvwHlbf2H&_nc_oc=AdpZNzwG7NTTwP3NpHoLWfnQlUt6f7scwCpTbyPxld_33DIEnGLNavqlEm1uJvD5CQ98jutw-TkEuE1j6QzrKlgs&_nc_zt=23&_nc_ht=scontent.fdvo1-1.fna&_nc_gid=pR_2R9W2iYHJUBudkTtrAw&_nc_ss=7b3a8&oh=00_AQX0wmWQ9uAXNaC2ex96EOFlzbLZVfU4UITiT5XM1swHPA&oe=6B1BE1DE" class="floating-photo photo-one" alt="">
-    <img src="https://scontent.fdvo1-1.fna.fbcdn.net/v/t39.30808-6/548227645_1108043008119317_7191479233407337842_n.jpg?stp=dst-jpg_tt6&cstp=mx439x440&ctp=s439x440&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeG7r29s_EdL_58FiO0sv_nZC33hmkpUabYLfeGaSlRpti6DcHLgL2hw-NJMcYGj9LP3S-OH5DH8zM_cOYR3aU7p&_nc_ohc=7S-HcgyeVZMQ7kNvwF5BsnJ&_nc_oc=AdocwLeY4d8_o2SB2U-uhwFZtX_-t0-URty6bnAAtlyGUVpktB_bNDINXI0pjjKsHFraWuQkefJFaITWLxwK7HuP&_nc_zt=23&_nc_ht=scontent.fdvo1-1.fna&_nc_gid=3vuQKNc3jkqFp7l4PtFusQ&_nc_ss=7b3a8&oh=00_AQVRCNCsJ5ttqA9SfSareMd0nOPr0kR6uANy2TlLtZg2Fw&oe=6B1C0112" class="floating-photo photo-two" alt="">
-    <img src="https://scontent.fdvo1-1.fna.fbcdn.net/v/t39.30808-6/484540407_972541015002851_2831027855389841903_n.jpg?stp=dst-jpg_tt6&cstp=mx960x960&ctp=p526x296&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeF6e8__IZjfmHgLtqZpt686LvxqUOOCX20u_GpQ44JfbRmfjAcigj2e3b-wcCBUwCVhXt9WdHnzodgohjRhPtlI&_nc_ohc=YcHE1V6KtuIQ7kNvwHI1fbv&_nc_oc=AdoNHn9SPThAYAVgDKQuHGUMg40SfgdK2Ij8kMwaN31P5ASWPAUHLVZqbAghfprH9fAX-R3rb_7nJMtX_C_nsDi9&_nc_zt=23&_nc_ht=scontent.fdvo1-1.fna&_nc_gid=Dlo9zBLT0r8xgGsURDvOiQ&_nc_ss=7b3a8&oh=00_AQUW5T4ophAbvmLw0M2Vh20zgHvIKOXTJck7YxgBInyJ7Q&oe=6B1BD33A" class="floating-photo photo-three" alt="">
-    <img src="https://scontent.fdvo1-2.fna.fbcdn.net/v/t39.30808-6/481103732_962149346042018_29780461563302453_n.jpg?stp=dst-jpg_tt6&cstp=mx960x960&ctp=p526x296&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeGpK-YEmbyctS5R9tN3UoMx8x1tTeF55ffzHW1N4Xnl94GrutXjiDhHw126kuf2g-sseCm96OZvb9vMSATs_JFL&_nc_ohc=-UPdgMFwrjcQ7kNvwF12ZfJ&_nc_oc=AdqutPsjm5W3Z_rTiMtzTb_FXKajoKkcdSnXps1kuvrQ2eTee4ImMB24ptnrHdWumNr_lKZ-q_E7Orh19olcizzP&_nc_zt=23&_nc_ht=scontent.fdvo1-2.fna&_nc_gid=sUTBmI6b58nnY_P3hgEGDw&_nc_ss=7b3a8&oh=00_AQU5NU750Y6HSkd9m1RnyGCFUFQcpOLiM72_RWeKNoEBJQ&oe=6B1BD647" class="floating-photo photo-four" alt="">
-    <img src="https://scontent.fdvo1-2.fna.fbcdn.net/v/t39.30808-6/481103732_962149346042018_29780461563302453_n.jpg?stp=dst-jpg_tt6&cstp=mx960x960&ctp=p526x296&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeGpK-YEmbyctS5R9tN3UoMx8x1tTeF55ffzHW1N4Xnl94GrutXjiDhHw126kuf2g-sseCm96OZvb9vMSATs_JFL&_nc_ohc=-UPdgMFwrjcQ7kNvwF12ZfJ&_nc_oc=AdqutPsjm5W3Z_rTiMtzTb_FXKajoKkcdSnXps1kuvrQ2eTee4ImMB24ptnrHdWumNr_lKZ-q_E7Orh19olcizzP&_nc_zt=23&_nc_ht=scontent.fdvo1-2.fna&_nc_gid=sUTBmI6b58nnY_P3hgEGDw&_nc_ss=7b3a8&oh=00_AQU5NU750Y6HSkd9m1RnyGCFUFQcpOLiM72_RWeKNoEBJQ&oe=6B1BD647" class="floating-photo photo-four" alt="">
+    <img src="https://scontent.fdvo1-1.fna.fbcdn.net/v/t39.30808-6/481229480_966240532299566_5801158731004125863_n.jpg?stp=dst-jpg_tt6&cstp=mx956x960&ctp=p526x296&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeGjrzPrCfsUEa9HypG32AxISvMBmgTtHrhK8wGaBO0euJHuk0Yi12ZcRwHNv35Uz7v6Iu2zTTzKLqFrzcHA_8sQ&_nc_ohc=wCyM9HYNu3QQ7kNvwHlbf2H&_nc_oc=AdpZNzwG7NTTwP3NpHoLWfnQlUt6f7scwCpTbyPxld_33DIEnGLNavqlEm1uJvD5CQ98jutw-TkEuE1j6QzrKlgs&_nc_zt=23&_nc_ht=scontent.fdvo1-1.fna&_nc_gid=pR_2R9W2iYHJUBudkTtrAw&_nc_ss=7b3a8&oh=00_AQX0wmWQ9uAXNaC2ex96EOFlzbLZVfU4UITiT5XM1swHPA&oe=6B1BE1DE" class="floating-photo photo-one" alt="Memory photo">
+
+    <img src="https://scontent.fdvo1-1.fna.fbcdn.net/v/t39.30808-6/548227645_1108043008119317_7191479233407337842_n.jpg?stp=dst-jpg_tt6&cstp=mx439x440&ctp=s439x440&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeG7r29s_EdL_58FiO0sv_nZC33hmkpUabYLfeGaSlRpti6DcHLgL2hw-NJMcYGj9LP3S-OH5DH8zM_cOYR3aU7p&_nc_ohc=7S-HcgyeVZMQ7kNvwF5BsnJ&_nc_oc=AdocwLeY4d8_o2SB2U-uhwFZtX_-t0-URty6bnAAtlyGUVpktB_bNDINXI0pjjKsHFraWuQkefJFaITWLxwK7HuP&_nc_zt=23&_nc_ht=scontent.fdvo1-1.fna&_nc_gid=3vuQKNc3jkqFp7l4PtFusQ&_nc_ss=7b3a8&oh=00_AQVRCNCsJ5ttqA9SfSareMd0nOPr0kR6uANy2TlLtZg2Fw&oe=6B1C0112" class="floating-photo photo-two" alt="Memory photo">
+
+    <img src="https://scontent.fdvo1-1.fna.fbcdn.net/v/t39.30808-6/484540407_972541015002851_2831027855389841903_n.jpg?stp=dst-jpg_tt6&cstp=mx960x960&ctp=p526x296&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeF6e8__IZjfmHgLtqZpt686LvxqUOOCX20u_GpQ44JfbRmfjAcigj2e3b-wcCBUwCVhXt9WdHnzodgohjRhPtlI&_nc_ohc=YcHE1V6KtuIQ7kNvwHI1fbv&_nc_oc=AdoNHn9SPThAYAVgDKQuHGUMg40SfgdK2Ij8kMwaN31P5ASWPAUHLVZqbAghfprH9fAX-R3rb_7nJMtX_C_nsDi9&_nc_zt=23&_nc_ht=scontent.fdvo1-1.fna&_nc_gid=Dlo9zBLT0r8xgGsURDvOiQ&_nc_ss=7b3a8&oh=00_AQUW5T4ophAbvmLw0M2Vh20zgHvIKOXTJck7YxgBInyJ7Q&oe=6B1BD33A" class="floating-photo photo-three" alt="Memory photo">
+
+    <img src="https://scontent.fdvo1-2.fna.fbcdn.net/v/t39.30808-6/481103732_962149346042018_29780461563302453_n.jpg?stp=dst-jpg_tt6&cstp=mx960x960&ctp=p526x296&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeGpK-YEmbyctS5R9tN3UoMx8x1tTeF55ffzHW1N4Xnl94GrutXjiDhHw126kuf2g-sseCm96OZvb9vMSATs_JFL&_nc_ohc=-UPdgMFwrjcQ7kNvwF12ZfJ&_nc_oc=AdqutPsjm5W3Z_rTiMtzTb_FXKajoKkcdSnXps1kuvrQ2eTee4ImMB24ptnrHdWumNr_lKZ-q_E7Orh19olcizzP&_nc_zt=23&_nc_ht=scontent.fdvo1-2.fna&_nc_gid=sUTBmI6b58nnY_P3hgEGDw&_nc_ss=7b3a8&oh=00_AQU5NU750Y6HSkd9m1RnyGCFUFQcpOLiM72_RWeKNoEBJQ&oe=6B1BD647" class="floating-photo photo-four" alt="Memory photo">
 </div>
 
 <button class="music-button" onclick="toggleMusic()" id="musicButton">
-    ♫ Play Music
+♫ Play Music
 </button>
 
 <audio id="backgroundMusic" loop>
@@ -441,90 +656,81 @@ textarea:focus {
 </audio>
 
 <!-- WELCOME PAGE -->
+
 <section class="container" id="welcomePage">
     <h1>Hiii Hanaeeeee! 💗</h1>
     <p>I made something para nimo.</p>
     <p>Are you ready to see it?</p>
-
     <button onclick="startGift()">YES, PLEASE 💕</button>
     <button class="secondary" onclick="noThanks()">NO, THANKS</button>
 </section>
 
 <!-- GAME 1 -->
+
 <section class="container hidden" id="gameOnePage">
     <h1>Game 1: Catch the Hearts! 💙</h1>
     <p>Before you continue, catch five hearts!</p>
     <p>Hearts caught: <strong id="heartScore">0</strong> / 5</p>
-
     <div class="heart-grid" id="heartGrid"></div>
-
-    <p id="heartMessage">Collect the five hearts to continue!</p>
-
-    <button id="heartNext" class="hidden"
-        onclick="showPage('gameTwoPage')">
+    <p id="heartMessage">Find five hearts to continue!</p>
+    <button id="heartNext" class="hidden" onclick="showPage('gameTwoPage')">
         NEXT GAME →
     </button>
 </section>
 
 <!-- GAME 2 -->
+
 <section class="container hidden" id="gameTwoPage">
     <h1>Game 2: Solve the Word! 🧩</h1>
     <p>One final puzzle before the surprise!</p>
-
     <p><strong>CLUE:</strong></p>
     <p>What do you call it when someone gathers the courage to tell another person how they truly feel?</p>
-
     <p><strong>HINT:</strong> It starts with C and has 7 letters.</p>
-
     <div class="puzzle-slots" id="puzzleSlots"></div>
     <div class="letter-bank" id="letterBank"></div>
-
     <p id="puzzleMessage">Arrange the letters to reveal the word!</p>
-
     <button onclick="checkPuzzle()">CHECK ANSWER</button>
     <button class="secondary" onclick="resetPuzzle()">RESET</button>
-
-    <button id="puzzleNext" class="hidden"
-        onclick="showPage('gameThreePage')">
+    <button id="puzzleNext" class="hidden" onclick="showPage('gameThreePage')">
         NEXT GAME →
     </button>
 </section>
 
 <!-- GAME 3 -->
+
 <section class="container hidden" id="gameThreePage">
     <h1>Game 3: Memory Match! 🧩</h1>
     <p>Find all four matching pairs to continue!</p>
-
     <p>Pairs found: <strong id="matchScore">0</strong> / 4</p>
-
     <div class="memory-grid" id="memoryGrid"></div>
-
     <p id="memoryMessage">Tap two cards to find a matching pair.</p>
-
-    <button id="memoryNext" class="hidden"
-        onclick="showPage('galleryPage')">
+    <button id="memoryNext" class="hidden" onclick="showPage('galleryPage')">
         SEE THE SURPRISE →
     </button>
 </section>
 
-<!-- GALLERY PAGE: ORIGINAL PHOTO PATHS PRESERVED -->
+<!-- GALLERY -->
+
 <section class="container hidden" id="galleryPage">
     <h1>A Little Collection of Your Photo 📸</h1>
     <p>Here are some pictures for you.</p>
 
     <div class="gallery">
-        <img src="https://scontent.fdvo1-2.fna.fbcdn.net/v/t1.15752-9/946658537_1885628312590840_4342024136539709264_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=9f807c&_nc_ohc=7imMp5Vr9AgQ7kNvwH7f5AW&_nc_oc=AdqVK_4qvMnBj4w6Uv8Xv7h_VNfc4ZimfmacPI0Og6xgonJw7gsmk6qLL84TAYGCO7sWET_NrZgCfTrM8rv5sCaX&_nc_zt=23&_nc_ht=scontent.fdvo1-2.fna&_nc_ss=7b7a8&oh=03_Q7cD7AHH-jKwTXUEE6hKQ_c2Kb9--KRYa7Yi7Z1QGhEuzc2STg&oe=6B3D9B1E" alt="💙">
-        <img src="https://scontent.fdvo1-2.fna.fbcdn.net/v/t1.15752-9/943284841_4532073763723601_6773846752678118805_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=9f807c&_nc_ohc=_9icC50_kNYQ7kNvwFwE9tP&_nc_oc=AdqCuPZVyoHvJlaAGVLtQqMPtZeJ3jtGPNNxUJ8CxdA2wKTE8pkLygRnUsJZ6eoZ8uc&_nc_ad=z-m&_nc_cid=1119&_nc_zt=23&_nc_ht=scontent.fdvo1-2.fna&_nc_ss=7a32e&oh=03_Q7cD7AF8U7AWYXEKLUTAwEtJfveqF2tAihmCadYvPv61t19Rjw&oe=6B3D878A" alt="💙">
-        <img src="https://scontent.fdvo1-2.fna.fbcdn.net/v/t1.15752-9/945777958_2084775012297443_5434469414212710910_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=9f807c&_nc_ohc=BxgoGodfyuIQ7kNvwEdCq73&_nc_oc=Adqa_7FE6nGdoFOXSU7Rl6W3Xph5ALgEVr2VDMAJDwAwDAFP2GY0y4U7OEzKIfi4r0s&_nc_ad=z-m&_nc_cid=1119&_nc_zt=23&_nc_ht=scontent.fdvo1-2.fna&_nc_ss=7a32e&oh=03_Q7cD7AE7Dx6Dr_NCOAB9QPrH-AIDCh8xAYIanrNElBjMqhc-Pw&oe=6B3D654B" alt="💙">
-        <img src="https://scontent.fdvo1-1.fna.fbcdn.net/v/t1.15752-9/943848062_2369969490427140_4450696396354726787_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=9f807c&_nc_ohc=xlQdlk-L5PQQ7kNvwHhhnxj&_nc_oc=Ado4nP13BJ9VhCka3iVsEaEYNITlQAs8OwefkHPuETxSkMnS1vVzDT_jSeMljKCXCA0&_nc_ad=z-m&_nc_cid=1119&_nc_zt=23&_nc_ht=scontent.fdvo1-1.fna&_nc_ss=7a32e&oh=03_Q7cD7AG1_RPU7m3z77SulSOC5j8s_8_x22NOAuIXUwJupnk65Q&oe=6B3D7BA6" alt="💙">
+        <img src="https://scontent.fdvo1-2.fna.fbcdn.net/v/t1.15752-9/946658537_1885628312590840_4342024136539709264_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=9f807c&_nc_ohc=7imMp5Vr9AgQ7kNvwH7f5AW&_nc_oc=AdqVK_4qvMnBj4w6Uv8Xv7h_VNfc4ZimfmacPI0Og6xgonJw7gsmk6qLL84TAYGCO7sWET_NrZgCfTrM8rv5sCaX&_nc_zt=23&_nc_ht=scontent.fdvo1-2.fna&_nc_ss=7b7a8&oh=03_Q7cD7AHH-jKwTXUEE6hKQ_c2Kb9--KRYa7Yi7Z1QGhEuzc2STg&oe=6B3D9B1E" alt="Memory 1">
+
+        <img src="https://scontent.fdvo1-2.fna.fbcdn.net/v/t1.15752-9/943284841_4532073763723601_6773846752678118805_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=9f807c&_nc_ohc=_9icC50_kNYQ7kNvwFwE9tP&_nc_oc=AdqCuPZVyoHvJlaAGVLtQqMPtZeJ3jtGPNNxUJ8CxdA2wKTE8pkLygRnUsJZ6eoZ8uc&_nc_ad=z-m&_nc_cid=1119&_nc_zt=23&_nc_ht=scontent.fdvo1-2.fna&_nc_ss=7a32e&oh=03_Q7cD7AF8U7AWYXEKLUTAwEtJfveqF2tAihmCadYvPv61t19Rjw&oe=6B3D878A" alt="Memory 2">
+
+        <img src="https://scontent.fdvo1-2.fna.fbcdn.net/v/t1.15752-9/945777958_2084775012297443_5434469414212710910_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=9f807c&_nc_ohc=BxgoGodfyuIQ7kNvwEdCq73&_nc_oc=Adqa_7FE6nGdoFOXSU7Rl6W3Xph5ALgEVr2VDMAJDwAwDAFP2GY0y4U7OEzKIfi4r0s&_nc_ad=z-m&_nc_cid=1119&_nc_zt=23&_nc_ht=scontent.fdvo1-2.fna&_nc_ss=7a32e&oh=03_Q7cD7AE7Dx6Dr_NCOAB9QPrH-AIDCh8xAYIanrNElBjMqhc-Pw&oe=6B3D654B" alt="Memory 3">
+
+        <img src="https://scontent.fdvo1-1.fna.fbcdn.net/v/t1.15752-9/943848062_2369969490427140_4450696396354726787_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=9f807c&_nc_ohc=xlQdlk-L5PQQ7kNvwHhhnxj&_nc_oc=Ado4nP13BJ9VhCka3iVsEaEYNITlQAs8OwefkHPuETxSkMnS1vVzDT_jSeMljKCXCA0&_nc_ad=z-m&_nc_cid=1119&_nc_zt=23&_nc_ht=scontent.fdvo1-1.fna&_nc_ss=7a32e&oh=03_Q7cD7AG1_RPU7m3z77SulSOC5j8s_8_x22NOAuIXUwJupnk65Q&oe=6B3D7BA6" alt="Memory 4">
     </div>
 
     <p>And now, there's something I want to tell you...</p>
-
     <button onclick="openLetter()">OPEN MY LETTER 💌</button>
 </section>
 
-<!-- ORIGINAL CONFESSION LETTER: WORDING PRESERVED -->
+<!-- ORIGINAL CONFESSION LETTER -->
+
 <div class="modal hidden" id="letterModal">
     <div class="letter-paper">
         <h2>Something I Want to Tell You 💌</h2>
@@ -534,7 +740,7 @@ textarea:focus {
 
         <p>So, I made this website for you because I know nga naka-confess na ko sa imo before, but honestly, I wanted to do it properly this time. I wanted to make it more formal and meaningful rather than just saying it through a simple message. That's why I decided to create this website. I wanted to put my thoughts, time, and effort into something that could express how sincere I am about what I feel for you.</p>
 
-        <p> So, I know nga pila pa lang ta ka days nag-ila-ila, and maybe it's too early to say something like this, but honestly, I don't know why I've started feeling something for you. It was so unexpected, and I never really planned for it to happen. I wasn't even looking for this kind of feeling, but somehow, getting to know you made me feel something I didn't expect. I know nga nagkaila ra ta through an online app, and we’re still in an LDR setup, but I still want to confess my feelings for you because, despite the distance, I’ve already seen so many reasons to like you. There’s something about you that makes me want to know you more and see where this connection could lead us. I know we still have a lot to learn about each other, but I genuinely want to take that chance.</p>
+        <p>So, I know nga pila pa lang ta ka days nag-ila-ila, and maybe it's too early to say something like this, but honestly, I don't know why I've started feeling something for you. It was so unexpected, and I never really planned for it to happen. I wasn't even looking for this kind of feeling, but somehow, getting to know you made me feel something I didn't expect. I know nga nagkaila ra ta through an online app, and we’re still in an LDR setup, but I still want to confess my feelings for you because, despite the distance, I’ve already seen so many reasons to like you. There’s something about you that makes me want to know you more and see where this connection could lead us. I know we still have a lot to learn about each other, but I genuinely want to take that chance.</p>
 
         <p>I don't want to rush anything or make you feel pressured. Whatever your answer may be, I will respect it because your feelings matter too.</p>
 
@@ -551,67 +757,47 @@ textarea:focus {
 </div>
 
 <!-- FINAL QUESTION -->
-<section class="container hidden" id="questionPage">
-    <h1>One Last Question Please Answer This With Your Heart💗</h1>
-    <p>Would you allow me to be your suitor?</p>
 
+<section class="container hidden" id="questionPage">
+    <h1>One Last Question Please Answer This With Your Heart HAHA... 💗</h1>
+    <p>Would you allow me to be your suitor?</p>
     <button onclick="answerYes()">YES, YOU MAY 💕</button>
     <button class="secondary" onclick="answerNo()">NO, SORRY</button>
 </section>
 
 <!-- NICKNAME PAGE -->
+
 <section class="container hidden" id="nicknamePage">
     <h1>One Little Question 💙</h1>
-
     <p>Since you said yes, may I ask how you would like us to address each other?</p>
-
     <p>I'd like us to use names that we're both comfortable with.</p>
     <p>You can leave either answer blank or skip this completely.</p>
 
     <div class="nickname-form">
         <label for="myNickname">What would you like to call me?</label>
-        <input
-            type="text"
-            id="myNickname"
-            maxlength="40"
-            placeholder="Your nickname for me..."
-        >
+        <input type="text" id="myNickname" maxlength="40" placeholder="Your nickname for me...">
 
         <label for="yourNickname">What may I call you?</label>
-        <input
-            type="text"
-            id="yourNickname"
-            maxlength="40"
-            placeholder="Your preferred nickname..."
-        >
+        <input type="text" id="yourNickname" maxlength="40" placeholder="Your preferred nickname...">
     </div>
 
     <button onclick="saveNicknames()">SAVE MY ANSWERS 💙</button>
     <button class="secondary" onclick="skipNicknames()">SKIP</button>
 </section>
 
-<!-- YES PAGE: ORIGINAL PHOTO AND LETTER PRESERVED -->
+<!-- YES PAGE -->
+
 <section class="container hidden" id="yesPage">
     <h1>YOU SAID YES! 💗</h1>
     <p>Thank you for giving me this chance!</p>
 
     <div id="nicknameDisplay" class="nickname-display hidden">
         <p><strong>Our preferred nicknames:</strong></p>
-        <p>
-            You'd like to call me:
-            <strong id="displayMyNickname"></strong>
-        </p>
-        <p>
-            You'd like me to call you:
-            <strong id="displayYourNickname"></strong>
-        </p>
+        <p>You'd like to call me: <strong id="displayMyNickname"></strong></p>
+        <p>You'd like me to call you: <strong id="displayYourNickname"></strong></p>
     </div>
 
-    <img
-        src="https://scontent.fdvo1-1.fna.fbcdn.net/v/t1.15752-9/946847950_2464727977268619_6842450087283843881_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=9f807c&_nc_ohc=WXYu_gihSl0Q7kNvwE8jvcK&_nc_oc=AdodAJISYPxrCWwu92fijzE9MmFMwfhrI2U26ycoWU93U_Kz7m-43uHATR9QCJ8nzf7OCc7mM8W0yDIN91enmT3K&_nc_zt=23&_nc_ht=scontent.fdvo1-1.fna&_nc_ss=7b7a8&oh=03_Q7cD7AGKchU6ZiMaK1nVikvbLSUffx_uWS_jZtriwrFJnXI8iw&oe=6B3E1D09"
-        alt="Our special photo"
-        class="celebration-photo"
-    >
+    <img src="images/us-photo.jpg" alt="Our special photo" class="celebration-photo">
 
     <div class="yes-letter">
         <h2>To Someone Special, 💌</h2>
@@ -632,25 +818,21 @@ And for you, naa ra koy gamay nga hangyo, hehe. I hope dili ka mangita og lain, 
 </section>
 
 <!-- NO PAGE -->
+
 <section class="container hidden" id="noPage">
     <h1>Thank You for Being Honest. 💗</h1>
-
     <p>It's okay. I respect your decision, and I don't want you to feel pressured.</p>
-
     <p>If you're comfortable sharing, may I ask what made you decide not to accept my intention?</p>
 
-    <textarea
-        id="reasonInput"
-        placeholder="You can share your thoughts here, but it's completely optional..."
-    ></textarea>
+    <textarea id="reasonInput" placeholder="You can share your thoughts here, but it's completely optional..."></textarea>
 
     <br>
-
     <button onclick="submitReason()">SUBMIT</button>
     <button class="secondary" onclick="skipReason()">SKIP</button>
 </section>
 
 <!-- FINAL NO RESPONSE -->
+
 <section class="container hidden" id="finalNoPage">
     <h1>Thank You 💗</h1>
     <p>Thank you for being honest and sharing your thoughts.</p>
@@ -659,7 +841,31 @@ And for you, naa ra koy gamay nga hangyo, hehe. I hope dili ka mangita og lain, 
 
 <script>
 
+/* FLOATING DECORATIONS */
+
+function createDecorations() {
+    const layer = document.getElementById("decorationLayer");
+    const symbols = ["♡", "♥", "✧", "✨", "💙", "☁"];
+
+    for (let i = 0; i < 24; i++) {
+        const decoration = document.createElement("span");
+        decoration.className = "floating-decoration";
+        decoration.textContent =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+        decoration.style.left = Math.random() * 100 + "%";
+        decoration.style.fontSize = (12 + Math.random() * 20) + "px";
+        decoration.style.animationDuration = (8 + Math.random() * 12) + "s";
+        decoration.style.animationDelay = (-Math.random() * 15) + "s";
+
+        layer.appendChild(decoration);
+    }
+}
+
+createDecorations();
+
 /* PAGE NAVIGATION */
+
 const pages = [
     "welcomePage",
     "gameOnePage",
@@ -679,7 +885,14 @@ function showPage(pageId) {
     });
 
     document.getElementById("letterModal").classList.add("hidden");
-    document.getElementById(pageId).classList.remove("hidden");
+
+    const page = document.getElementById(pageId);
+    page.classList.remove("hidden");
+
+    // Restart entrance animation
+    page.style.animation = "none";
+    void page.offsetWidth;
+    page.style.animation = "";
 
     window.scrollTo({
         top: 0,
@@ -688,6 +901,7 @@ function showPage(pageId) {
 }
 
 /* MUSIC */
+
 const music = document.getElementById("backgroundMusic");
 let musicPlaying = false;
 
@@ -718,6 +932,7 @@ function startMusic() {
 }
 
 /* START */
+
 function startGift() {
     startMusic();
     showPage("gameOnePage");
@@ -728,6 +943,7 @@ function noThanks() {
 }
 
 /* GAME 1: CATCH THE HEARTS */
+
 let heartCount = 0;
 
 function initializeHearts() {
@@ -742,8 +958,6 @@ function initializeHearts() {
     const grid = document.getElementById("heartGrid");
     grid.innerHTML = "";
 
-    // Use the solid heart character instead of emoji.
-    // This avoids missing emoji glyphs in some browsers.
     for (let i = 0; i < 6; i++) {
         const button = document.createElement("button");
 
@@ -779,6 +993,7 @@ function catchHeart(button) {
 }
 
 /* SHUFFLE FUNCTION */
+
 function shuffleArray(array) {
     for (let i = array.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -789,6 +1004,7 @@ function shuffleArray(array) {
 }
 
 /* GAME 2: WORD PUZZLE */
+
 const correctWord = "CONFESS";
 
 let selectedLetters = [];
@@ -875,6 +1091,7 @@ function resetPuzzle() {
 }
 
 /* GAME 3: MEMORY MATCH */
+
 const memorySymbols = ["💙", "🌷", "⭐", "🦋"];
 
 let firstCard = null;
@@ -938,8 +1155,7 @@ function flipMemoryCard(card) {
 
         matchedPairs++;
 
-        document.getElementById("matchScore").textContent =
-            matchedPairs;
+        document.getElementById("matchScore").textContent = matchedPairs;
 
         firstCard = null;
         secondCard = null;
@@ -971,6 +1187,7 @@ function flipMemoryCard(card) {
 }
 
 /* LETTER */
+
 function openLetter() {
     document.getElementById("letterModal").classList.remove("hidden");
 }
@@ -980,6 +1197,7 @@ function continueToQuestion() {
 }
 
 /* ANSWERS */
+
 function answerYes() {
     showPage("nicknamePage");
 }
@@ -989,6 +1207,7 @@ function answerNo() {
 }
 
 /* NICKNAME QUESTIONS */
+
 function saveNicknames() {
     const myNickname =
         document.getElementById("myNickname").value.trim();
@@ -1014,6 +1233,7 @@ function skipNicknames() {
 }
 
 /* NO RESPONSE */
+
 function submitReason() {
     const reason = document.getElementById("reasonInput").value.trim();
 
@@ -1030,6 +1250,7 @@ function skipReason() {
 }
 
 /* INITIALIZE GAMES */
+
 initializeHearts();
 initializePuzzle();
 initializeMemoryGame();
@@ -1038,5 +1259,6 @@ initializeMemoryGame();
 
 </body>
 </html>
+
 
 
