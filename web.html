@@ -1,0 +1,1040 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Gift For You 💙</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #dceeff, #f1f8ff, #cfe6ff);
+    min-height: 100vh;
+    color: #38536f;
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+/* FLOATING PHOTO BACKGROUND */
+.floating-photos {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.floating-photo {
+    position: absolute;
+    width: 110px;
+    height: 130px;
+    object-fit: cover;
+    border: 5px solid white;
+    border-bottom: 20px solid white;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(70, 120, 170, 0.2);
+    animation: floatPhoto 7s ease-in-out infinite;
+}
+
+.photo-one {
+    top: 10%;
+    left: 4%;
+    transform: rotate(-8deg);
+}
+
+.photo-two {
+    top: 55%;
+    right: 5%;
+    animation-delay: 1.5s;
+}
+
+.photo-three {
+    top: 30%;
+    right: 12%;
+    animation-delay: 3s;
+}
+
+.photo-four {
+    bottom: 7%;
+    left: 13%;
+    animation-delay: 4.5s;
+}
+
+@keyframes floatPhoto {
+    0%, 100% {
+        translate: 0 0;
+        rotate: -7deg;
+    }
+    50% {
+        translate: 0 -25px;
+        rotate: 7deg;
+    }
+}
+
+/* MAIN CONTENT */
+.container {
+    position: relative;
+    z-index: 1;
+    background: rgba(255,255,255,0.94);
+    max-width: 650px;
+    width: 100%;
+    margin: 30px auto;
+    padding: 35px 25px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(70, 120, 170, 0.15);
+}
+
+.hidden {
+    display: none !important;
+}
+
+h1 {
+    color: #4d8fc9;
+    margin-bottom: 18px;
+    font-size: 30px;
+}
+
+h2 {
+    color: #4d8fc9;
+    margin-bottom: 15px;
+}
+
+p {
+    line-height: 1.7;
+    margin: 12px 0;
+}
+
+button {
+    border: none;
+    background: #77b7e8;
+    color: white;
+    padding: 13px 22px;
+    margin: 8px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #4d98d2;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.secondary {
+    background: #91a9c4;
+}
+
+.music-button {
+    position: fixed;
+    z-index: 10;
+    top: 15px;
+    right: 15px;
+    border-radius: 30px;
+    padding: 10px 15px;
+    font-size: 13px;
+}
+
+/* GAME 1 */
+.heart-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    max-width: 350px;
+    margin: 25px auto;
+}
+
+.heart {
+    min-height: 82px;
+    background: #eaf5ff;
+    color: #1685d3;
+    font-family: Arial, sans-serif;
+    font-size: 43px;
+    padding: 10px;
+    border: 2px solid #b9dcf7;
+    border-radius: 15px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.heart:hover {
+    background: #d8edff;
+}
+
+.heart.caught {
+    background: #d8edff;
+    color: #4d98d2;
+    opacity: 0.65;
+    cursor: default;
+}
+
+/* GAME 2 */
+.puzzle-slots,
+.letter-bank {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    margin: 20px 0;
+}
+
+.puzzle-slot,
+.letter {
+    width: 40px;
+    height: 45px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 19px;
+}
+
+.puzzle-slot {
+    background: #eaf5ff;
+    border: 2px dashed #77b7e8;
+}
+
+.letter {
+    background: #77b7e8;
+    color: white;
+    cursor: pointer;
+    border: none;
+    margin: 0;
+}
+
+.letter.used {
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+/* GAME 3 */
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    max-width: 380px;
+    margin: 20px auto;
+}
+
+.memory-card {
+    min-height: 75px;
+    background: #eaf5ff;
+    color: #4d8fc9;
+    border: 2px solid #b9dcf7;
+    border-radius: 14px;
+    font-size: 27px;
+    margin: 0;
+    padding: 10px;
+}
+
+.memory-card.matched {
+    background: #d8edff;
+    opacity: 0.65;
+}
+
+/* GALLERY */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.gallery img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 4px solid white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* LETTER MODAL */
+.modal {
+    position: fixed;
+    z-index: 20;
+    inset: 0;
+    background: rgba(40, 70, 100, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.letter-paper {
+    background: #fffaf0;
+    width: 100%;
+    max-width: 520px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 35px 25px;
+    border-radius: 8px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+    text-align: left;
+    line-height: 1.8;
+}
+
+.letter-paper h2 {
+    text-align: center;
+}
+
+.letter-paper p {
+    margin: 15px 0;
+}
+
+/* NICKNAME PAGE */
+.nickname-form {
+    display: grid;
+    gap: 10px;
+    max-width: 420px;
+    margin: 20px auto;
+    text-align: left;
+}
+
+.nickname-form label {
+    font-weight: 600;
+}
+
+.nickname-form input {
+    width: 100%;
+    padding: 13px;
+    border: 2px solid #b9dcf7;
+    border-radius: 12px;
+    font: inherit;
+    color: #38536f;
+    outline: none;
+}
+
+.nickname-form input:focus {
+    border-color: #77b7e8;
+}
+
+.nickname-display {
+    background: #eaf5ff;
+    border: 2px solid #c8e4fa;
+    padding: 15px;
+    border-radius: 15px;
+    margin: 20px 0;
+    overflow-wrap: anywhere;
+}
+
+/* YES PAGE */
+.celebration-photo {
+    display: block;
+    width: 100%;
+    max-height: 380px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin: 20px auto;
+    border: 5px solid white;
+}
+
+.yes-letter {
+    background: #fffaf0;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: left;
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+/* NO PAGE */
+textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 14px;
+    border: 2px solid #b9dcf7;
+    border-radius: 12px;
+    resize: vertical;
+    font-family: inherit;
+    font-size: 15px;
+    margin: 15px 0;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #77b7e8;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        margin: 55px auto 20px;
+        padding: 28px 17px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .gallery img {
+        height: 145px;
+    }
+
+    .floating-photo {
+        width: 65px;
+        height: 80px;
+        opacity: 0.15;
+    }
+
+    .music-button {
+        top: 8px;
+        right: 8px;
+    }
+
+    .memory-card {
+        min-height: 60px;
+        font-size: 23px;
+        padding: 7px;
+    }
+
+    .heart {
+        min-height: 70px;
+        font-size: 38px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .floating-photo {
+        animation: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- YOUR ORIGINAL FLOATING BACKGROUND PHOTOS -->
+<div class="floating-photos">
+    <img src="https://scontent.fdvo1-1.fna.fbcdn.net/v/t39.30808-6/481229480_966240532299566_5801158731004125863_n.jpg?stp=dst-jpg_tt6&cstp=mx956x960&ctp=p526x296&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeGjrzPrCfsUEa9HypG32AxISvMBmgTtHrhK8wGaBO0euJHuk0Yi12ZcRwHNv35Uz7v6Iu2zTTzKLqFrzcHA_8sQ&_nc_ohc=wCyM9HYNu3QQ7kNvwHlbf2H&_nc_oc=AdpZNzwG7NTTwP3NpHoLWfnQlUt6f7scwCpTbyPxld_33DIEnGLNavqlEm1uJvD5CQ98jutw-TkEuE1j6QzrKlgs&_nc_zt=23&_nc_ht=scontent.fdvo1-1.fna&_nc_gid=pR_2R9W2iYHJUBudkTtrAw&_nc_ss=7b3a8&oh=00_AQX0wmWQ9uAXNaC2ex96EOFlzbLZVfU4UITiT5XM1swHPA&oe=6B1BE1DE" class="floating-photo photo-one" alt="">
+    <img src="https://scontent.fdvo1-1.fna.fbcdn.net/v/t39.30808-6/548227645_1108043008119317_7191479233407337842_n.jpg?stp=dst-jpg_tt6&cstp=mx439x440&ctp=s439x440&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeG7r29s_EdL_58FiO0sv_nZC33hmkpUabYLfeGaSlRpti6DcHLgL2hw-NJMcYGj9LP3S-OH5DH8zM_cOYR3aU7p&_nc_ohc=7S-HcgyeVZMQ7kNvwF5BsnJ&_nc_oc=AdocwLeY4d8_o2SB2U-uhwFZtX_-t0-URty6bnAAtlyGUVpktB_bNDINXI0pjjKsHFraWuQkefJFaITWLxwK7HuP&_nc_zt=23&_nc_ht=scontent.fdvo1-1.fna&_nc_gid=3vuQKNc3jkqFp7l4PtFusQ&_nc_ss=7b3a8&oh=00_AQVRCNCsJ5ttqA9SfSareMd0nOPr0kR6uANy2TlLtZg2Fw&oe=6B1C0112" class="floating-photo photo-two" alt="">
+    <img src="https://scontent.fdvo1-1.fna.fbcdn.net/v/t39.30808-6/484540407_972541015002851_2831027855389841903_n.jpg?stp=dst-jpg_tt6&cstp=mx960x960&ctp=p526x296&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeF6e8__IZjfmHgLtqZpt686LvxqUOOCX20u_GpQ44JfbRmfjAcigj2e3b-wcCBUwCVhXt9WdHnzodgohjRhPtlI&_nc_ohc=YcHE1V6KtuIQ7kNvwHI1fbv&_nc_oc=AdoNHn9SPThAYAVgDKQuHGUMg40SfgdK2Ij8kMwaN31P5ASWPAUHLVZqbAghfprH9fAX-R3rb_7nJMtX_C_nsDi9&_nc_zt=23&_nc_ht=scontent.fdvo1-1.fna&_nc_gid=Dlo9zBLT0r8xgGsURDvOiQ&_nc_ss=7b3a8&oh=00_AQUW5T4ophAbvmLw0M2Vh20zgHvIKOXTJck7YxgBInyJ7Q&oe=6B1BD33A" class="floating-photo photo-three" alt="">
+    <img src="https://scontent.fdvo1-2.fna.fbcdn.net/v/t39.30808-6/481103732_962149346042018_29780461563302453_n.jpg?stp=dst-jpg_tt6&cstp=mx960x960&ctp=p526x296&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeGpK-YEmbyctS5R9tN3UoMx8x1tTeF55ffzHW1N4Xnl94GrutXjiDhHw126kuf2g-sseCm96OZvb9vMSATs_JFL&_nc_ohc=-UPdgMFwrjcQ7kNvwF12ZfJ&_nc_oc=AdqutPsjm5W3Z_rTiMtzTb_FXKajoKkcdSnXps1kuvrQ2eTee4ImMB24ptnrHdWumNr_lKZ-q_E7Orh19olcizzP&_nc_zt=23&_nc_ht=scontent.fdvo1-2.fna&_nc_gid=sUTBmI6b58nnY_P3hgEGDw&_nc_ss=7b3a8&oh=00_AQU5NU750Y6HSkd9m1RnyGCFUFQcpOLiM72_RWeKNoEBJQ&oe=6B1BD647" class="floating-photo photo-four" alt="">
+</div>
+
+<button class="music-button" onclick="toggleMusic()" id="musicButton">
+    ♫ Play Music
+</button>
+
+<audio id="backgroundMusic" loop>
+    <source src="music/falling-in-love.mp3" type="audio/mpeg">
+</audio>
+
+<!-- WELCOME PAGE -->
+<section class="container" id="welcomePage">
+    <h1>Hiii Hanaeeeee! 💗</h1>
+    <p>I made something para nimo.</p>
+    <p>Are you ready to see it?</p>
+
+    <button onclick="startGift()">YES, PLEASE 💕</button>
+    <button class="secondary" onclick="noThanks()">NO, THANKS</button>
+</section>
+
+<!-- GAME 1 -->
+<section class="container hidden" id="gameOnePage">
+    <h1>Game 1: Catch the Hearts! 💙</h1>
+    <p>Before you continue, catch five hearts!</p>
+    <p>Hearts caught: <strong id="heartScore">0</strong> / 5</p>
+
+    <div class="heart-grid" id="heartGrid"></div>
+
+    <p id="heartMessage">Find five hearts to continue!</p>
+
+    <button id="heartNext" class="hidden"
+        onclick="showPage('gameTwoPage')">
+        NEXT GAME →
+    </button>
+</section>
+
+<!-- GAME 2 -->
+<section class="container hidden" id="gameTwoPage">
+    <h1>Game 2: Solve the Word! 🧩</h1>
+    <p>One final puzzle before the surprise!</p>
+
+    <p><strong>CLUE:</strong></p>
+    <p>What do you call it when someone gathers the courage to tell another person how they truly feel?</p>
+
+    <p><strong>HINT:</strong> It starts with C and has 7 letters.</p>
+
+    <div class="puzzle-slots" id="puzzleSlots"></div>
+    <div class="letter-bank" id="letterBank"></div>
+
+    <p id="puzzleMessage">Arrange the letters to reveal the word!</p>
+
+    <button onclick="checkPuzzle()">CHECK ANSWER</button>
+    <button class="secondary" onclick="resetPuzzle()">RESET</button>
+
+    <button id="puzzleNext" class="hidden"
+        onclick="showPage('gameThreePage')">
+        NEXT GAME →
+    </button>
+</section>
+
+<!-- GAME 3 -->
+<section class="container hidden" id="gameThreePage">
+    <h1>Game 3: Memory Match! 🧩</h1>
+    <p>Find all four matching pairs to continue!</p>
+
+    <p>Pairs found: <strong id="matchScore">0</strong> / 4</p>
+
+    <div class="memory-grid" id="memoryGrid"></div>
+
+    <p id="memoryMessage">Tap two cards to find a matching pair.</p>
+
+    <button id="memoryNext" class="hidden"
+        onclick="showPage('galleryPage')">
+        SEE THE SURPRISE →
+    </button>
+</section>
+
+<!-- GALLERY PAGE: ORIGINAL PHOTO PATHS PRESERVED -->
+<section class="container hidden" id="galleryPage">
+    <h1>A Little Collection of Your Photo 📸</h1>
+    <p>Here are some pictures for you.</p>
+
+    <div class="gallery">
+        <img src="https://scontent.fdvo1-2.fna.fbcdn.net/v/t1.15752-9/946658537_1885628312590840_4342024136539709264_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=9f807c&_nc_ohc=7imMp5Vr9AgQ7kNvwH7f5AW&_nc_oc=AdqVK_4qvMnBj4w6Uv8Xv7h_VNfc4ZimfmacPI0Og6xgonJw7gsmk6qLL84TAYGCO7sWET_NrZgCfTrM8rv5sCaX&_nc_zt=23&_nc_ht=scontent.fdvo1-2.fna&_nc_ss=7b7a8&oh=03_Q7cD7AHH-jKwTXUEE6hKQ_c2Kb9--KRYa7Yi7Z1QGhEuzc2STg&oe=6B3D9B1E" alt="💙">
+        <img src="https://scontent.fdvo1-2.fna.fbcdn.net/v/t1.15752-9/943284841_4532073763723601_6773846752678118805_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=9f807c&_nc_ohc=_9icC50_kNYQ7kNvwFwE9tP&_nc_oc=AdqCuPZVyoHvJlaAGVLtQqMPtZeJ3jtGPNNxUJ8CxdA2wKTE8pkLygRnUsJZ6eoZ8uc&_nc_ad=z-m&_nc_cid=1119&_nc_zt=23&_nc_ht=scontent.fdvo1-2.fna&_nc_ss=7a32e&oh=03_Q7cD7AF8U7AWYXEKLUTAwEtJfveqF2tAihmCadYvPv61t19Rjw&oe=6B3D878A" alt="💙">
+        <img src="https://scontent.fdvo1-2.fna.fbcdn.net/v/t1.15752-9/945777958_2084775012297443_5434469414212710910_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=9f807c&_nc_ohc=BxgoGodfyuIQ7kNvwEdCq73&_nc_oc=Adqa_7FE6nGdoFOXSU7Rl6W3Xph5ALgEVr2VDMAJDwAwDAFP2GY0y4U7OEzKIfi4r0s&_nc_ad=z-m&_nc_cid=1119&_nc_zt=23&_nc_ht=scontent.fdvo1-2.fna&_nc_ss=7a32e&oh=03_Q7cD7AE7Dx6Dr_NCOAB9QPrH-AIDCh8xAYIanrNElBjMqhc-Pw&oe=6B3D654B" alt="💙">
+        <img src="https://scontent.fdvo1-1.fna.fbcdn.net/v/t1.15752-9/943848062_2369969490427140_4450696396354726787_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=9f807c&_nc_ohc=xlQdlk-L5PQQ7kNvwHhhnxj&_nc_oc=Ado4nP13BJ9VhCka3iVsEaEYNITlQAs8OwefkHPuETxSkMnS1vVzDT_jSeMljKCXCA0&_nc_ad=z-m&_nc_cid=1119&_nc_zt=23&_nc_ht=scontent.fdvo1-1.fna&_nc_ss=7a32e&oh=03_Q7cD7AG1_RPU7m3z77SulSOC5j8s_8_x22NOAuIXUwJupnk65Q&oe=6B3D7BA6" alt="💙">
+    </div>
+
+    <p>And now, there's something I want to tell you...</p>
+
+    <button onclick="openLetter()">OPEN MY LETTER 💌</button>
+</section>
+
+<!-- ORIGINAL CONFESSION LETTER: WORDING PRESERVED -->
+<div class="modal hidden" id="letterModal">
+    <div class="letter-paper">
+        <h2>Something I Want to Tell You 💌</h2>
+
+        <p>So, this is what I meant when I told you that I'd send you something on Wednesday. It's actually a website I've been wanting to make for a long time, so I finally started working on it. Remember that picture I sent you when I was coding? That was me working on this.
+        It honestly takes so much time and effort to make something like this. So, before I start telling you something, there's just one thing I want to say: I hope you appreciate this because I've put so much effort, time, and thought into making it. I didn't just make it randomly. I really wanted to create something special for you. ❤️</p>
+
+        <p>So, I made this website for you because I know nga naka-confess na ko sa imo before, but honestly, I wanted to do it properly this time. I wanted to make it more formal and meaningful rather than just saying it through a simple message. That's why I decided to create this website. I wanted to put my thoughts, time, and effort into something that could express how sincere I am about what I feel for you.</p>
+
+        <p> So, I know nga pila pa lang ta ka days nag-ila-ila, and maybe it's too early to say something like this, but honestly, I don't know why I've started feeling something for you. It was so unexpected, and I never really planned for it to happen. I wasn't even looking for this kind of feeling, but somehow, getting to know you made me feel something I didn't expect. I know nga nagkaila ra ta through an online app, and we’re still in an LDR setup, but I still want to confess my feelings for you because, despite the distance, I’ve already seen so many reasons to like you. There’s something about you that makes me want to know you more and see where this connection could lead us. I know we still have a lot to learn about each other, but I genuinely want to take that chance.</p>
+
+        <p>I don't want to rush anything or make you feel pressured. Whatever your answer may be, I will respect it because your feelings matter too.</p>
+
+        <p>Thank you for taking the time to read this. ❤️</p>
+
+        <p style="text-align:right;">
+            <strong>Someone who genuinely likes you.</strong>
+        </p>
+
+        <div style="text-align:center;">
+            <button onclick="continueToQuestion()">CONTINUE 💗</button>
+        </div>
+    </div>
+</div>
+
+<!-- FINAL QUESTION -->
+<section class="container hidden" id="questionPage">
+    <h1>One Last Question Please Answer This With Your Heart HAHA... 💗</h1>
+    <p>Would you allow me to be your suitor?</p>
+
+    <button onclick="answerYes()">YES, YOU MAY 💕</button>
+    <button class="secondary" onclick="answerNo()">NO, SORRY</button>
+</section>
+
+<!-- NICKNAME PAGE -->
+<section class="container hidden" id="nicknamePage">
+    <h1>One Little Question 💙</h1>
+
+    <p>Since you said yes, may I ask how you would like us to address each other?</p>
+
+    <p>I'd like us to use names that we're both comfortable with.</p>
+    <p>You can leave either answer blank or skip this completely.</p>
+
+    <div class="nickname-form">
+        <label for="myNickname">What would you like to call me?</label>
+        <input
+            type="text"
+            id="myNickname"
+            maxlength="40"
+            placeholder="Your nickname for me..."
+        >
+
+        <label for="yourNickname">What may I call you?</label>
+        <input
+            type="text"
+            id="yourNickname"
+            maxlength="40"
+            placeholder="Your preferred nickname..."
+        >
+    </div>
+
+    <button onclick="saveNicknames()">SAVE MY ANSWERS 💙</button>
+    <button class="secondary" onclick="skipNicknames()">SKIP</button>
+</section>
+
+<!-- YES PAGE: ORIGINAL PHOTO AND LETTER PRESERVED -->
+<section class="container hidden" id="yesPage">
+    <h1>YOU SAID YES! 💗</h1>
+    <p>Thank you for giving me this chance!</p>
+
+    <div id="nicknameDisplay" class="nickname-display hidden">
+        <p><strong>Our preferred nicknames:</strong></p>
+        <p>
+            You'd like to call me:
+            <strong id="displayMyNickname"></strong>
+        </p>
+        <p>
+            You'd like me to call you:
+            <strong id="displayYourNickname"></strong>
+        </p>
+    </div>
+
+    <img
+        src="images/us-photo.jpg"
+        alt="Our special photo"
+        class="celebration-photo"
+    >
+
+    <div class="yes-letter">
+        <h2>To Someone Special, 💌</h2>
+
+        <p>Thank you for giving me a chance and allowing me to be your suitor. You don't know how happy I am to receive your yes.</p>
+
+        <p>I never expected that you would accept me as your manliligaw, but since you did, man, I can't explain how happy I am that you said yes. It genuinely means a lot to me. And because of that, I want to make a commitment to you: I'll treat you the best way I possibly can. I don't want to give you just the bare minimum or make you feel like you're only receiving the bare minimum. I want to make you feel appreciated, respected, valued, and cared for. I know I won't be perfect, but I'll always do my best to show you through my actions that my intentions are genuine.</p>
+
+        <p>I promise to respect you, your feelings, your decisions, and your boundaries. I hope I can make you smile and show you how genuine my intentions are.</p>
+
+        <p>Since we're in an LDR right now, and I'm still in college, I know there will be times when things get busy and I won't always be available. Pero bisan unsa pa ko ka-busy sa school, mangita gihapon kog paagi nga makahatag og time para nimo because I want to show you that you're worth my time and effort. I want to prove my intentions through consistency, not just words.
+
+And for you, naa ra koy gamay nga hangyo, hehe. I hope dili ka mangita og lain, ha? I hope nga kita ra gihapon ang magpili sa usag usa despite sa distance. I know LDR isn't easy, but I want us to make it work through understanding, patience, loyalty, and effort. Dili man siguro nato malikayan nga naay times nga busy ta or dili dayon ta makareply, but I hope we never make each other feel neglected. I want us to grow together, even from afar. ❤️</p>
+
+        <h3>With sincere intentions,</h3>
+        <p><strong>Reniel 💗</strong></p>
+    </div>
+</section>
+
+<!-- NO PAGE -->
+<section class="container hidden" id="noPage">
+    <h1>Thank You for Being Honest. 💗</h1>
+
+    <p>It's okay. I respect your decision, and I don't want you to feel pressured.</p>
+
+    <p>If you're comfortable sharing, may I ask what made you decide not to accept my intention?</p>
+
+    <textarea
+        id="reasonInput"
+        placeholder="You can share your thoughts here, but it's completely optional..."
+    ></textarea>
+
+    <br>
+
+    <button onclick="submitReason()">SUBMIT</button>
+    <button class="secondary" onclick="skipReason()">SKIP</button>
+</section>
+
+<!-- FINAL NO RESPONSE -->
+<section class="container hidden" id="finalNoPage">
+    <h1>Thank You 💗</h1>
+    <p>Thank you for being honest and sharing your thoughts.</p>
+    <p>I respect your decision, and I wish you happiness always.</p>
+</section>
+
+<script>
+
+/* PAGE NAVIGATION */
+const pages = [
+    "welcomePage",
+    "gameOnePage",
+    "gameTwoPage",
+    "gameThreePage",
+    "galleryPage",
+    "questionPage",
+    "nicknamePage",
+    "yesPage",
+    "noPage",
+    "finalNoPage"
+];
+
+function showPage(pageId) {
+    pages.forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+    });
+
+    document.getElementById("letterModal").classList.add("hidden");
+    document.getElementById(pageId).classList.remove("hidden");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+/* MUSIC */
+const music = document.getElementById("backgroundMusic");
+let musicPlaying = false;
+
+function toggleMusic() {
+    const button = document.getElementById("musicButton");
+
+    if (musicPlaying) {
+        music.pause();
+        musicPlaying = false;
+        button.textContent = "♫ Play Music";
+    } else {
+        music.play().then(() => {
+            musicPlaying = true;
+            button.textContent = "♫ Pause Music";
+        }).catch(() => {
+            button.textContent = "♫ Tap to Play";
+        });
+    }
+}
+
+function startMusic() {
+    music.play().then(() => {
+        musicPlaying = true;
+        document.getElementById("musicButton").textContent = "♫ Pause Music";
+    }).catch(() => {
+        musicPlaying = false;
+    });
+}
+
+/* START */
+function startGift() {
+    startMusic();
+    showPage("gameOnePage");
+}
+
+function noThanks() {
+    showPage("noPage");
+}
+
+/* GAME 1: CATCH THE HEARTS */
+let heartCount = 0;
+
+function initializeHearts() {
+    heartCount = 0;
+
+    document.getElementById("heartScore").textContent = "0";
+    document.getElementById("heartMessage").textContent =
+        "Find five hearts to continue!";
+
+    document.getElementById("heartNext").classList.add("hidden");
+
+    const grid = document.getElementById("heartGrid");
+    grid.innerHTML = "";
+
+    // Use the solid heart character instead of emoji.
+    // This avoids missing emoji glyphs in some browsers.
+    for (let i = 0; i < 6; i++) {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "heart";
+        button.textContent = "♥";
+
+        button.addEventListener("click", function() {
+            catchHeart(button);
+        });
+
+        grid.appendChild(button);
+    }
+}
+
+function catchHeart(button) {
+    if (button.disabled) return;
+
+    button.classList.add("caught");
+    button.disabled = true;
+    button.textContent = "✓";
+
+    heartCount++;
+
+    document.getElementById("heartScore").textContent = heartCount;
+
+    if (heartCount >= 5) {
+        document.getElementById("heartMessage").textContent =
+            "You caught all five! Great job! 💙";
+
+        document.getElementById("heartNext").classList.remove("hidden");
+    }
+}
+
+/* SHUFFLE FUNCTION */
+function shuffleArray(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+
+    return array;
+}
+
+/* GAME 2: WORD PUZZLE */
+const correctWord = "CONFESS";
+
+let selectedLetters = [];
+let availableLetters = [];
+
+function initializePuzzle() {
+    availableLetters = shuffleArray([
+        "C", "O", "N", "F", "E", "S", "S"
+    ]);
+
+    selectedLetters = [];
+
+    document.getElementById("puzzleNext").classList.add("hidden");
+
+    renderPuzzle();
+}
+
+function renderPuzzle() {
+    const slots = document.getElementById("puzzleSlots");
+    const bank = document.getElementById("letterBank");
+
+    slots.innerHTML = "";
+    bank.innerHTML = "";
+
+    for (let i = 0; i < 7; i++) {
+        const slot = document.createElement("div");
+
+        slot.className = "puzzle-slot";
+        slot.textContent = selectedLetters[i] || "";
+
+        slots.appendChild(slot);
+    }
+
+    availableLetters.forEach((letter, index) => {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "letter";
+        button.textContent = letter || "";
+        button.disabled = letter === null;
+
+        if (letter === null) {
+            button.classList.add("used");
+        }
+
+        button.onclick = () => selectLetter(index);
+
+        bank.appendChild(button);
+    });
+}
+
+function selectLetter(index) {
+    if (availableLetters[index] === null) return;
+    if (selectedLetters.length >= 7) return;
+
+    selectedLetters.push(availableLetters[index]);
+    availableLetters[index] = null;
+
+    document.getElementById("puzzleMessage").textContent =
+        "Keep arranging the letters!";
+
+    renderPuzzle();
+}
+
+function checkPuzzle() {
+    const answer = selectedLetters.join("");
+
+    if (answer === correctWord) {
+        document.getElementById("puzzleMessage").textContent =
+            "Correct! You solved it! 💙";
+
+        document.getElementById("puzzleNext").classList.remove("hidden");
+    } else {
+        document.getElementById("puzzleMessage").textContent =
+            "Not quite! Try again. Hint: C O N F E S S";
+    }
+}
+
+function resetPuzzle() {
+    document.getElementById("puzzleMessage").textContent =
+        "Arrange the letters to reveal the word!";
+
+    initializePuzzle();
+}
+
+/* GAME 3: MEMORY MATCH */
+const memorySymbols = ["💙", "🌷", "⭐", "🦋"];
+
+let firstCard = null;
+let secondCard = null;
+let matchedPairs = 0;
+let memoryLocked = false;
+
+function initializeMemoryGame() {
+    const grid = document.getElementById("memoryGrid");
+
+    grid.innerHTML = "";
+
+    firstCard = null;
+    secondCard = null;
+    matchedPairs = 0;
+    memoryLocked = false;
+
+    document.getElementById("matchScore").textContent = "0";
+    document.getElementById("memoryNext").classList.add("hidden");
+
+    document.getElementById("memoryMessage").textContent =
+        "Tap two cards to find a matching pair.";
+
+    let cards = [...memorySymbols, ...memorySymbols];
+    cards = shuffleArray(cards);
+
+    cards.forEach(symbol => {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "memory-card";
+        button.textContent = "?";
+        button.dataset.symbol = symbol;
+
+        button.addEventListener("click", function() {
+            flipMemoryCard(button);
+        });
+
+        grid.appendChild(button);
+    });
+}
+
+function flipMemoryCard(card) {
+    if (memoryLocked) return;
+    if (card.classList.contains("matched")) return;
+    if (card === firstCard) return;
+
+    card.textContent = card.dataset.symbol;
+
+    if (firstCard === null) {
+        firstCard = card;
+        return;
+    }
+
+    secondCard = card;
+    memoryLocked = true;
+
+    if (firstCard.dataset.symbol === secondCard.dataset.symbol) {
+        firstCard.classList.add("matched");
+        secondCard.classList.add("matched");
+
+        matchedPairs++;
+
+        document.getElementById("matchScore").textContent =
+            matchedPairs;
+
+        firstCard = null;
+        secondCard = null;
+        memoryLocked = false;
+
+        if (matchedPairs === 4) {
+            document.getElementById("memoryMessage").textContent =
+                "You found all the pairs! Well done! 💙";
+
+            document.getElementById("memoryNext").classList.remove("hidden");
+        } else {
+            document.getElementById("memoryMessage").textContent =
+                "It's a match! Keep going!";
+        }
+
+    } else {
+        document.getElementById("memoryMessage").textContent =
+            "Not a match. Try again!";
+
+        setTimeout(() => {
+            firstCard.textContent = "?";
+            secondCard.textContent = "?";
+
+            firstCard = null;
+            secondCard = null;
+            memoryLocked = false;
+        }, 800);
+    }
+}
+
+/* LETTER */
+function openLetter() {
+    document.getElementById("letterModal").classList.remove("hidden");
+}
+
+function continueToQuestion() {
+    showPage("questionPage");
+}
+
+/* ANSWERS */
+function answerYes() {
+    showPage("nicknamePage");
+}
+
+function answerNo() {
+    showPage("noPage");
+}
+
+/* NICKNAME QUESTIONS */
+function saveNicknames() {
+    const myNickname =
+        document.getElementById("myNickname").value.trim();
+
+    const yourNickname =
+        document.getElementById("yourNickname").value.trim();
+
+    document.getElementById("displayMyNickname").textContent =
+        myNickname || "Not specified";
+
+    document.getElementById("displayYourNickname").textContent =
+        yourNickname || "Not specified";
+
+    document.getElementById("nicknameDisplay").classList.remove("hidden");
+
+    showPage("yesPage");
+}
+
+function skipNicknames() {
+    document.getElementById("nicknameDisplay").classList.add("hidden");
+
+    showPage("yesPage");
+}
+
+/* NO RESPONSE */
+function submitReason() {
+    const reason = document.getElementById("reasonInput").value.trim();
+
+    if (reason === "") {
+        alert("You can skip this question if you don't want to answer.");
+        return;
+    }
+
+    showPage("finalNoPage");
+}
+
+function skipReason() {
+    showPage("finalNoPage");
+}
+
+/* INITIALIZE GAMES */
+initializeHearts();
+initializePuzzle();
+initializeMemoryGame();
+
+</script>
+
+</body>
+</html>
