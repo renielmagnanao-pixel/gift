@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASHMI | About Us</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxV7g6r1KbMMeVdant6uJrnH9lcSSggk90EuZBzoC5Cw&s=10");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+        }
+
+        header {
+            background: #f5e8cf;
+            color: black;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: #c58b32;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: black;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #c58b32;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 65px 20px;
+            background: rgba(0, 0, 0, 0.65);
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            letter-spacing: 5px;
+            color: #f5e8cf;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: #e5c994;
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .section {
+            background: #f5e8cf;
+            color: #292117;
+            padding: 35px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.35);
+        }
+
+        .section h2 {
+            color: #9b681f;
+            font-size: 24px;
+            letter-spacing: 2px;
+            margin-bottom: 18px;
+        }
+
+        .section p {
+            line-height: 1.8;
+            text-align: justify;
+            color: #514431;
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .mission-vision .section {
+            margin-bottom: 0;
+        }
+
+        .developer {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            flex-wrap: wrap;
+        }
+
+        .developer img {
+            width: 190px;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid #bd8735;
+        }
+
+        .developer-info {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .developer-info h3 {
+            font-size: 27px;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .developer-info .role {
+            color: #9b681f;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .developer-info p {
+            line-height: 1.8;
+        }
+
+        .closing {
+            text-align: center;
+            background: rgba(0, 0, 0, 0.75);
+            padding: 40px 20px;
+            margin-top: 35px;
+        }
+
+        .closing h2 {
+            color: #f5e8cf;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .closing p {
+            color: #e5c994;
+        }
+
+        footer {
+            background: #17130e;
+            color: #f5e8cf;
+            text-align: center;
+            padding: 22px;
+            margin-top: 20px;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 650px) {
+            header {
+                justify-content: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .mission-vision {
+                grid-template-columns: 1fr;
+            }
+
+            .developer {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .section {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">ASH<span>MI</span></div>
+
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="order.html">Order</a>
+            <a href="payment.html">Payment</a>
+            <a href="about.html">About Us</a>
+        </nav>
+    </header>
+
+    <!-- INTRODUCTION -->
+    <section class="hero">
+        <h1>ABOUT ASHMI</h1>
+        <p>COMFORT, QUALITY, AND CONFIDENCE IN EVERYDAY WEAR.</p>
+    </section>
+
+    <main class="container">
+
+        <!-- ABOUT THE WEBSITE -->
+        <section class="section">
+            <h2>OUR STORY</h2>
+
+            <p>
+                ASHMI is an online underwear shopping website that
+                offers a collection of comfortable and stylish
+                underwear for both men and women. It was designed
+                to provide customers with a convenient and organized
+                online shopping experience.
+
+                <br><br>
+
+                Through its user-friendly design, customers can
+                explore different product collections, view
+                available items, and conveniently navigate through
+                the shopping process. ASHMI aims to combine comfort,
+                simplicity, and style in one online shopping platform.
+            </p>
+        </section>
+
+        <!-- MISSION AND VISION -->
+        <div class="mission-vision">
+
+            <section class="section">
+                <h2>OUR MISSION</h2>
+
+                <p>
+                    Our mission is to provide customers with a simple
+                    and convenient online shopping experience by
+                    offering comfortable, quality, and stylish
+                    underwear for men and women. We aim to make
+                    shopping accessible and enjoyable through an
+                    organized and user-friendly website.
+                </p>
+            </section>
+
+            <section class="section">
+                <h2>OUR VISION</h2>
+
+                <p>
+                    Our vision is to become a trusted online shopping
+                    destination known for comfort, quality, and
+                    customer satisfaction. We aspire to continuously
+                    improve our website and provide a better shopping
+                    experience for every customer.
+                </p>
+            </section>
+
+        </div>
+
+        <!-- DEVELOPER PROFILE -->
+        <section class="section">
+            <h2>MEET THE CREATOR</h2>
+
+            <div class="developer">
+
+                <img
+                    src="https://scontent.fcgy2-1.fna.fbcdn.net/v/t39.30808-1/860855024_1800997847712105_8210600246889461076_n.avif?stp=dst-jpg_tt6&cstp=mx2045x2048&ctp=s200x200&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeHKpIAfkv0fWh5UuPXyEi5LnVffD-yBbtGdV98P7IFu0Y8SW87nQZWm1qUQkQvCRWyoD-pBy_Yz1StnQ5cS809x&_nc_ohc=1q_-qVSIzX0Q7kNvwGifKMh&_nc_oc=AdrQ5sH-ccooGEB2UXY1BPz6_yuJZEAPHuPdQKpiS7T83f0bchRPL1PBIBTsUkdkt5DueLEPXv-kDCrFYB9gMcrK&_nc_zt=24&_nc_ht=scontent.fcgy2-1.fna&_nc_gid=8WtNbhbj8cDFK771OtAqqg&_nc_ss=7b3a8&oh=00_AQUMma1aTiILMdFywUZ0k7dyR3MYAedAt_gSvP4fBfyHMw&oe=6B21854E"
+                    alt="Reniel Magnanao">
+
+                <div class="developer-info">
+                    <h3>RENIEL MAGNANAO</h3>
+
+                    <p class="role">
+                        FOUNDER & WEBSITE DEVELOPER
+                    </p>
+
+                    <p>
+                        Hello! I am Reniel Magnanao, the creator
+                        and developer of ASHMI. This website was
+                        developed as a project to apply my knowledge
+                        and skills in web development.
+
+                        <br><br>
+
+                        Through this project, I aim to demonstrate
+                        my creativity and understanding of website
+                        design while creating an online shopping
+                        platform that is simple, organized, and
+                        convenient to use.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- CLOSING SECTION -->
+    <section class="closing">
+        <h2>ASHMI</h2>
+        <p>Luxury Comfort, Everyday Confidence.</p>
+    </section>
+
+    <footer>
+        <p>© 2026 ASHMI | ALL RIGHTS RESERVED.</p>
+    </footer>
+
+</body>
+</html>
+
